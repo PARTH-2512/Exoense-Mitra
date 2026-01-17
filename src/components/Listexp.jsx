@@ -15,33 +15,40 @@ const Listexp = ({ setEditingExpense }) => {
     setAllExpense(prev => prev.filter(item => item.id !== id));
   };
   return (
-    <>
-      <table className='w-full border
-       border-slate-400 table-auto mt-5'>
-        <thead>
-          <tr>
-            <th className='border text-2xl'>Sr No.</th>
-            <th className='border text-2xl'>Price</th>
-            <th className='border text-2xl'>Description</th>
-            <th className='border text-2xl'>Date</th>
-            <th className='border text-2xl'>Time</th>
-            <th className='border text-2xl'>Category</th>
-            <th className='border text-2xl'>Type</th>
-            <th className='border text-2xl'>Delete</th>
-            <th className='border text-2xl'>Edit</th>
-          </tr>
-        </thead>
-        <tbody>
-          {allexpense && allexpense.length > 0 ? (
-            allexpense.map((current, i) => (
-              <Expensecard data={current} no={i + 1} key={current.id || i} onDelete={handleDelete}
-               onEdit={handleEdit}/>
-            ))
-          ) : null} 
-          
-        </tbody>
-      </table>
-    </>
+    <div className='space-y-4'>
+      <div>
+        <h2 className='text-2xl font-bold text-gray-900 mb-4'>Transaction History</h2>
+      </div>
+      <div className='bg-white rounded-xl shadow-lg overflow-hidden'>
+        <div className='overflow-x-auto'>
+          <table className='w-full'>
+            <thead>
+              <tr className='bg-gray-100 border-b border-gray-200'>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Sr No.</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Amount</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Description</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Date</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Time</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Category</th>
+                <th className='px-6 py-3 text-left text-sm font-semibold text-gray-700'>Type</th>
+                <th className='px-6 py-3 text-center text-sm font-semibold text-gray-700'>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {allexpense && allexpense.length > 0 ? (
+                allexpense.map((current, i) => (
+                  <Expensecard data={current} no={i + 1} key={current.id || i} onDelete={handleDelete} onEdit={handleEdit}/>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan='8' className='px-6 py-8 text-center text-gray-500'>No transactions yet. Add one to get started!</td>
+                </tr>
+              )} 
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   )
 }
 
